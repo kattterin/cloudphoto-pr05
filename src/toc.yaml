@@ -1,0 +1,8 @@
+title: Cloudphoto
+href: index.yaml
+items:
+  - name: Первый альбом
+    href: guide.md
+  - name: Страница не найдена
+    href: error.md
+    hidden: true

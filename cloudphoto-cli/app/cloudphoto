@@ -1,0 +1,5 @@
+#!/bin/bash
+dir=$(dirname "$(realpath "$0")")
+py="$dir/../../.venv/bin/python"
+[[ -x "$py" ]] || py=python3
+exec "$py" "$dir/cli.py" "$@"

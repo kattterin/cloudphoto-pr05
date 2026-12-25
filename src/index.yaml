@@ -1,0 +1,6 @@
+title: Cloudphoto
+description: Управление учебными фотоальбомами в Yandex Object Storage
+links:
+  - title: Первый альбом
+    description: Команды для создания альбома и загрузки фотографии
+    href: guide.md

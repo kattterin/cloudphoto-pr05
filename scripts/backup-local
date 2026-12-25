@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+cd ~/cl
+umask 077
+export PATH="$PWD/private/bin:$PATH"
+export RESTIC_PASSWORD_FILE="$PWD/private/restic-password"
+if ! test -s "$RESTIC_PASSWORD_FILE"; then openssl rand -hex 32 > "$RESTIC_PASSWORD_FILE"; fi
+export RESTIC_REPOSITORY="$PWD/private/restic-local"
+if ! restic cat config >/dev/null; then restic init; fi
+test ! -e restic-local-test/second.txt || { echo 'Second file exists, skipping new snapshots'; restic snapshots; exit 0; }
+echo test > restic-local-test/test.txt
+restic backup "$PWD/restic-local-test" --tag first
+echo 'второй файл' > restic-local-test/second.txt
+restic backup "$PWD/restic-local-test" --tag second
+restic snapshots
+dir=$(mktemp -d -p private)
+restic restore latest --tag first --target "$dir/first"
+restic restore latest --tag second --target "$dir/second"
+cmp restic-local-test/test.txt "$dir/first$PWD/restic-local-test/test.txt"
+test ! -e "$dir/first$PWD/restic-local-test/second.txt"
+diff -r restic-local-test "$dir/second$PWD/restic-local-test"
+echo 'Both restores verified'
