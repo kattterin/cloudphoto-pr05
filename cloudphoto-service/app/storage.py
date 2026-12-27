@@ -52,11 +52,13 @@ class Albums:
         for page in self.s3.get_paginator("list_objects_v2").paginate(Bucket=self.meta, Prefix=prefix):
             for obj in page.get("Contents", []):
                 key = obj["Key"]
-                uid = check(key[len(prefix):])
+                try:
+                    uid = check(key[len(prefix):])
+                except FileNotFoundError:
+                    continue
                 name = self.read(key)
                 results.append(dict(id=uid, name=name) if aid is None else self.photo(uid, name))
         return sorted(results, key=lambda x: (x["name"], x["id"]))
-
     def upload(self, aid, name, data):
         self.album(aid)
         uid = str(uuid7())

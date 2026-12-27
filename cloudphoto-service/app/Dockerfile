@@ -6,4 +6,4 @@ COPY storage.py api.py ./
 ENV PORT=8080
 EXPOSE 8080
 USER 65534
-CMD ["sh","-c","exec gunicorn -b 0.0.0.0:$PORT --timeout 55 api:app"]
+CMD ["sh","-c","exec gunicorn -b 0.0.0.0:${PORT:-8080} --timeout 55 --workers 1 --log-level debug --capture-output --error-logfile - api:app"]

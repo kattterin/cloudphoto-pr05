@@ -69,10 +69,11 @@ def create():
     return store().create(name), 201
 
 
+@app.get("/")
 @app.get("/albums")
+@app.get("/albums/")
 def index():
     return {"albums": store().items()}
-
 
 @app.get("/albums/<aid>/photos")
 def photos(aid):
